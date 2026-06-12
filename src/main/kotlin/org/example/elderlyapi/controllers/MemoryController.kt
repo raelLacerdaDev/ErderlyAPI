@@ -42,11 +42,7 @@ class MemoryController (private val memoryService: MemoryService) {
     @GetMapping("/{id}")
     fun searchById(@PathVariable id: Long): ResponseEntity<MemoryDto> {
         val dto = memoryService.searchById(id)
-        return if (dto != null) {
-            ResponseEntity.ok(dto)
-        } else {
-            ResponseEntity.notFound().build()
-        }
+        return ResponseEntity.ok(dto)
     }
 
     @GetMapping("/period")

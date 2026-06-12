@@ -30,8 +30,8 @@ class MemoryService(private val memoryRepository: MemoryRepository) {
     }
 
     @Transactional(readOnly = true)
-    fun searchById(id: Long) : MemoryDto? {
-        return memoryRepository.searchById(id)?.toDto()
+    fun searchById(id: Long) : MemoryDto {
+        return memoryRepository.searchById(id)?.toDto() ?: throw ResourceNotFoundException("Memory with $id was not found")
     }
 
     @Transactional(readOnly = true)
