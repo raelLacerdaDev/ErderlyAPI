@@ -27,8 +27,8 @@ interface MemoryRepository : JpaRepository<Memory, Long> {
         nativeQuery = true
     )
     fun searchByCreationDateBetween(
-        @Param("inicio") start: Instant,
-        @Param("fim") end: Instant
+         start: Instant,
+         end: Instant
     ): List<Memory>
 
 }
